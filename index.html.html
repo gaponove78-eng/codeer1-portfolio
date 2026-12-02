@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python-разработчик: Telegram-боты и скрипты на заказ</title>
+<meta name="description" content="Python-разработчик с опытом 2 года. Telegram-боты на aiogram, скрипты автоматизации, backend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&family=Manrope:wght@600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1428;--bg2:#0f1d38;--fg:#f1f5fc;--muted:#9db0d0;--card:#12223f;--line:#243a63;--a1:#ffd43b;--a2:#4b8bbe;--on:#0a1428;--hf:'Unbounded','Onest',sans-serif;--r:18px;--hw:700;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 'Onest',system-ui,sans-serif;transition:background .35s,color .35s}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5.4vw,3.6rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:28px}
+h3{font-size:1.1rem;margin-bottom:8px}
+section{padding:72px 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-family:var(--hf);font-weight:var(--hw);text-decoration:none;font-size:1.05rem}
+.links{display:flex;gap:22px;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+.btn{display:inline-block;padding:14px 26px;border-radius:calc(var(--r) * 3);background:linear-gradient(120deg,var(--a1),var(--a2));color:var(--on);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--a2)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,.sw button:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero p.lead{color:var(--muted);font-size:1.15rem;max-width:34em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.grad{background:linear-gradient(120deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px var(--a2);animation:rise .8s ease both}
+.code .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.code .bar i:first-child{background:var(--a2)}.code .bar i:nth-child(2){background:var(--a1)}
+.code pre{margin:0;padding:18px;font:500 13.5px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:var(--fg)}
+.k{color:var(--a2)}.s{color:var(--a1)}.c{color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.stats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--hf);font-size:1.7rem}
+.stats span{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card .ic{width:44px;height:44px;border-radius:calc(var(--r) * .7);display:grid;place-items:center;background:linear-gradient(120deg,var(--a1),var(--a2));color:var(--on);font-size:1.3rem;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:500;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.two p{color:var(--muted);margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
+.steps .card{counter-increment:s;position:relative}
+.steps .card::before{content:counter(s);font-family:var(--hf);font-size:1.6rem;color:var(--a1);display:block;margin-bottom:8px}
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cl a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;transition:border-color .2s}
+.cl a:hover{border-color:var(--a1)}
+.cl small{display:block;color:var(--muted);font-size:.85rem}
+.cl strong{font-size:1.05rem;word-break:break-all}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+.sw{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;gap:6px;padding:6px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sw button{border:0;background:transparent;color:var(--muted);font:600 .85rem 'Onest',sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer}
+.sw button[aria-pressed="true"]{background:linear-gradient(120deg,var(--a1),var(--a2));color:var(--on)}
+@media(max-width:820px){.hero .wrap,.two{grid-template-columns:1fr}.links{display:none}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">Python&nbsp;Dev</a>
+<div class="links"><a href="#skills">Навыки</a><a href="#services">Услуги</a><a href="#process">Как работаю</a><a href="#contacts">Контакты</a></div>
+<a class="btn" href="#contacts" style="padding:10px 20px">Написать</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1>Пишу Telegram-ботов и скрипты, которые <span class="grad">экономят ваше время</span></h1>
+<p class="lead">Python-разработчик с опытом 2 года. Делаю ботов на aiogram и скрипты для автоматизации рутины, сейчас углублённо осваиваю backend.</p>
+<div class="cta"><a class="btn" href="#contacts">Обсудить задачу</a><a class="btn ghost" href="#services">Что я делаю</a></div>
+<div class="stats"><div><b>2 года</b><span>опыта в Python</span></div><div><b>aiogram</b><span>боты для Telegram</span></div><div><b>Backend</b><span>в процессе изучения</span></div></div>
+</div>
+<div class="code" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="k">from</span> aiogram <span class="k">import</span> Bot, Dispatcher
+<span class="k">from</span> aiogram.types <span class="k">import</span> Message
+
+dp = Dispatcher()
+
+<span class="c"># ваш бот отвечает клиентам 24/7</span>
+<span class="k">@dp.message</span>()
+<span class="k">async def</span> hello(m: Message):
+    <span class="k">await</span> m.answer(<span class="s">"Здравствуйте! Чем помочь?"</span>)</pre></div>
+</div></header>
+
+<section id="skills"><div class="wrap">
+<h2>Навыки</h2>
+<div class="grid">
+<div class="card"><div class="ic">⚡</div><h3>Вайбкодинг</h3><p>Быстро собираю рабочие решения с помощью ИИ-инструментов и довожу их до результата.</p></div>
+<div class="card"><div class="ic">🤖</div><h3>Библиотека aiogram</h3><p>Асинхронные Telegram-боты: команды, кнопки, меню, сценарии диалога.</p></div>
+<div class="card"><div class="ic">🐍</div><h3>Скрипты на Python</h3><p>Базовые скрипты для автоматизации: обработка файлов, данных, повторяющихся действий.</p></div>
+<div class="card"><div class="ic">🛠</div><h3>Изучаю backend</h3><p>Осваиваю FastAPI, базы данных и серверную часть, чтобы делать полноценные проекты.</p></div>
+</div>
+<div class="tags" style="margin-top:28px"><span>Python</span><span>aiogram</span><span>Telegram Bot API</span><span>ООП</span><span>FastAPI (изучаю)</span><span>PostgreSQL (изучаю)</span><span>Docker (изучаю)</span></div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap two">
+<div><h2>Обо мне</h2></div>
+<div><p>Пишу на Python уже 2 года. Начинал со скриптов, потом перешёл к Telegram-ботам и сейчас учусь делать серверную часть сайтов и приложений.</p>
+<p>Люблю, когда задача сформулирована просто: что нужно получить на выходе. Остальное беру на себя и держу вас в курсе по ходу работы.</p></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+<h2>Чем могу помочь</h2>
+<div class="grid">
+<div class="card"><h3>Telegram-бот</h3><p>Бот для заявок, записи, приёма сообщений, рассылок или справочной информации.</p></div>
+<div class="card"><h3>Скрипт-автоматизация</h3><p>Небольшой скрипт, который берёт на себя рутину: парсинг, обработку файлов, отчёты.</p></div>
+<div class="card"><h3>Доработка и правки</h3><p>Исправлю ошибки в существующем боте или скрипте и добавлю нужные функции.</p></div>
+</div>
+<p style="color:var(--muted);margin-top:22px">Стоимость зависит от объёма задачи. Опишите её в сообщении, и я назову цену и сроки.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+<h2>Как мы работаем</h2>
+<div class="steps">
+<div class="card"><h3>Обсуждаем задачу</h3><p>Вы пишете, что нужно. Я уточняю детали.</p></div>
+<div class="card"><h3>Согласуем цену и срок</h3><p>Называю стоимость и дату сдачи до начала работы.</p></div>
+<div class="card"><h3>Делаю и показываю</h3><p>Присылаю промежуточный результат, вы вносите правки.</p></div>
+<div class="card"><h3>Сдаю проект</h3><p>Передаю код и объясняю, как всё запускать.</p></div>
+</div></div></section>
+
+<section class="contact" id="contacts"><div class="wrap">
+<h2>Контакты</h2>
+<div class="cl">
+<a href="https://t.me/Codeer1"><small>Telegram</small><strong>@Codeer1</strong></a>
+<a href="mailto:workemailrazrab1432@gmail.com"><small>Почта</small><strong>workemailrazrab1432@gmail.com</strong></a>
+</div>
+<p style="color:var(--muted);margin:22px 0 0">Отвечаю в Telegram в течение 1–2 часов.</p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Python Dev</div></footer>
+
+</body>
+</html>
